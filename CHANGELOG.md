@@ -11,6 +11,8 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.9] - 2026-12-22
+
 ### Added
 
 - The package ships a `py.typed` marker, so type checkers read its type hints.
