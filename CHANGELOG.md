@@ -11,6 +11,8 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.10] - 2026-12-22
+
 ### Fixed
 
 - `this.fail()` is typed `NoReturn` instead of `None`, so a type checker knows a guard that fails ends there and narrows
