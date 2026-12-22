@@ -11,6 +11,11 @@ read and patched:
 
 ## [Unreleased]
 
+### Security
+
+- `venom new` leaves the session cookie's `secure` setting to the framework (`env('SESSION_SECURE_COOKIE')`),
+  so cookies are Secure on HTTPS by default, and writes `trusted_proxies` into `config/app.py`.
+
 ## [0.0.7] - 2026-12-12
 
 ### Added

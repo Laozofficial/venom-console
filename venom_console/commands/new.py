@@ -531,6 +531,9 @@ def _writeSkeleton(target: Path, name: str, database: str = "sqlite") -> None:
             "    'timezone': 'UTC',\n"
             "    'locale': 'en',\n"
             "    'key': env('APP_KEY'),\n"
+            "    # Proxies whose X-Forwarded-* headers are believed. Unset: loopback and private networks.\n"
+            "    # '*' trusts every proxy, 'none' trusts none, or list addresses and ranges, comma separated.\n"
+            "    'trusted_proxies': env('TRUSTED_PROXIES'),\n"
             "}\n"
         ),
         "config/auth.py": (
@@ -575,7 +578,8 @@ def _writeSkeleton(target: Path, name: str, database: str = "sqlite") -> None:
             "    'cookie': env('SESSION_COOKIE'),\n"
             "    'path': '/',\n"
             "    'domain': env('SESSION_DOMAIN'),\n"
-            "    'secure': env('SESSION_SECURE_COOKIE', False),\n"
+            "    # Unset: Secure on HTTPS requests, not on plain HTTP. true or false in .env always wins.\n"
+            "    'secure': env('SESSION_SECURE_COOKIE'),\n"
             "    'http_only': True,\n"
             "    'same_site': 'lax',\n"
             "}\n"
