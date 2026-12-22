@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import difflib
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, NoReturn
 
 from venom_console.output import Output
 from venom_console.signature import Signature
@@ -75,7 +75,7 @@ class Command:
     def choice(this, question: str, choices, default: int = 0) -> str:
         return this.output.choice(question, choices, default)
 
-    def fail(this, message: str) -> None:
+    def fail(this, message: str) -> NoReturn:
         raise CommandError(message)
 
     def call(this, command: str, argv: list[str] | None = None) -> int:

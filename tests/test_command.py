@@ -102,3 +102,9 @@ def test_fail_raises_command_error():
 
     with pytest.raises(CommandError):
         Failing().run([])
+
+
+def test_fail_is_typed_as_never_returning_so_guards_narrow():
+    from typing import NoReturn
+
+    assert Command.fail.__annotations__["return"] in ("NoReturn", NoReturn)
