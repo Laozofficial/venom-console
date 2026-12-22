@@ -11,6 +11,8 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.8] - 2026-12-22
+
 ### Security
 
 - `venom new` leaves the session cookie's `secure` setting to the framework (`env('SESSION_SECURE_COOKIE')`),
