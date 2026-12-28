@@ -18,6 +18,7 @@ The first stable release. Everything documented keeps working in every 1.x relea
 
 ### Changed
 
+- The `.env.example` of a new application has an empty `APP_KEY`; its `.env` still gets a real one.
 - `venom new` writes an application for the 1.x line: `venom-framework>=1.0,<2` and `venom-orm>=1.0,<2`.
 - An install that falls back to GitHub takes the `1.x` branches.
 - Tested on Python 3.11 to 3.15.
