@@ -333,11 +333,11 @@ def _requirements(database: str) -> list[str]:
     extra = DATABASES[database]["extra"]
     # VenomORM installs as venom-orm and is imported as venomorm.
     orm = f"venom-orm[{extra}]" if extra else "venom-orm"
-    return [f"venom-framework{FRAMEWORK_RELEASE}", f"{orm}{ORM_RELEASES.get(database, ORM_RELEASE)}"]
+    return [f"venom-framework{FRAMEWORK_RELEASE}", f"{orm}{ORM_RELEASE}"]
 
 
 def _dependencyList(database: str) -> str:
-    """The requirements as pyproject.toml writes them: "venom-framework>=0.0.15,<0.1", "venom-orm[mysql]>=0.0.7,<0.1"."""
+    """The requirements as pyproject.toml writes them: "venom-framework>=1.0,<2", "venom-orm[mysql]>=1.0,<2"."""
     return ", ".join(f'"{requirement}"' for requirement in _requirements(database))
 
 
@@ -346,14 +346,12 @@ GITHUB = "https://github.com/Laozofficial"
 # "^11.0": upgrades within the line never break, and the next line is a deliberate upgrade.
 # The floors are the oldest releases known to work together, so a new app never resolves to an
 # older pair that does not.
-FRAMEWORK_RELEASE = ">=0.0.15,<0.1"
-ORM_RELEASE = ">=0.0.7,<0.1"
-# A database whose driver extra arrived in a later VenomORM release asks for that release.
-ORM_RELEASES = {"sqlsrv": ">=0.0.8,<0.1"}
+FRAMEWORK_RELEASE = ">=1.0,<2"
+ORM_RELEASE = ">=1.0,<2"
 # The user a local server of each kind is installed with.
 DATABASE_USERS = {"pgsql": "postgres", "sqlsrv": "sa"}
 # A GitHub install takes the maintained branch of that line, not main.
-RELEASE_BRANCH = "0.x"
+RELEASE_BRANCH = "1.x"
 # Repositories whose PyPI name differs from the repository name.
 DISTRIBUTIONS = {"venom": "venom-framework"}
 # Order matters to nobody but the reader: the framework last, after what it depends on.
@@ -437,7 +435,7 @@ def _writeSkeleton(target: Path, name: str, database: str = "sqlite") -> None:
             "storage/framework/views/*\nstorage/logs/*\n!**/.gitkeep\n"
             "node_modules/\npublic/build/\npublic/hot\n"
         ),
-        ".env.example": envFile,
+        ".env.example": re.sub(r"(?m)^APP_KEY=.*$", "APP_KEY=", envFile),  # it is committed, so it holds no key
         ".env": envFile,
         "pyproject.toml": (
             "[project]\n"
@@ -463,7 +461,7 @@ def _writeSkeleton(target: Path, name: str, database: str = "sqlite") -> None:
             "# seeders = \"database/seeders\"\n"
             "# factories = \"database/factories\"\n"
             "# views = \"resources/views\"\n"
-            "# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n"
+            "# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n"
         ),
         "app/__init__.py": "\"\"\"Your application's code. Every folder below is a Python package, so `from app.Models import User` works.\"\"\"\n",
         "app/Console/__init__.py": "\"\"\"Console code: commands live in Commands/.\"\"\"\n",

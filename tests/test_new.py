@@ -66,7 +66,7 @@ def test_new_database_option_writes_env_and_dependency(tmp_path):
     assert code == 0
     env = (tmp_path / "shop" / ".env").read_text()
     assert "DB_CONNECTION=mysql" in env and "DB_PORT=3306" in env and "DB_DATABASE=shop" in env
-    assert 'dependencies = ["venom-framework>=0.0.15,<0.1", "venom-orm[mysql]>=0.0.7,<0.1"]' in (tmp_path / "shop" / "pyproject.toml").read_text()
+    assert 'dependencies = ["venom-framework>=1.0,<2", "venom-orm[mysql]>=1.0,<2"]' in (tmp_path / "shop" / "pyproject.toml").read_text()
     assert "'mariadb': {" in (tmp_path / "shop" / "config" / "database.py").read_text()
 
 
@@ -78,8 +78,7 @@ def test_new_database_option_accepts_sql_server(tmp_path):
     env = (tmp_path / "shop" / ".env").read_text()
     assert "DB_CONNECTION=sqlsrv" in env and "DB_PORT=1433" in env and "DB_USERNAME=sa" in env
     assert "DB_PORT=1433" in (tmp_path / "shop" / ".env.example").read_text()
-    # The sqlsrv extra arrived in VenomORM 0.0.8, so the app asks for at least that
-    assert 'dependencies = ["venom-framework>=0.0.15,<0.1", "venom-orm[sqlsrv]>=0.0.8,<0.1"]' in (tmp_path / "shop" / "pyproject.toml").read_text()
+    assert 'dependencies = ["venom-framework>=1.0,<2", "venom-orm[sqlsrv]>=1.0,<2"]' in (tmp_path / "shop" / "pyproject.toml").read_text()
     database = (tmp_path / "shop" / "config" / "database.py").read_text()
     assert "'driver': 'sqlsrv'," in database and "env('DB_PORT', '1433')" in database
 
@@ -100,7 +99,7 @@ def test_new_defaults_to_sqlite_without_a_terminal(tmp_path):
     assert a.run(["new", "notes", "--path", str(tmp_path), "--no-install", "--no-git"]) == 0
     env = (tmp_path / "notes" / ".env").read_text()
     assert "DB_CONNECTION=sqlite" in env and "DB_HOST" not in env
-    assert 'dependencies = ["venom-framework>=0.0.15,<0.1", "venom-orm>=0.0.7,<0.1"]' in (tmp_path / "notes" / "pyproject.toml").read_text()
+    assert 'dependencies = ["venom-framework>=1.0,<2", "venom-orm>=1.0,<2"]' in (tmp_path / "notes" / "pyproject.toml").read_text()
 
 
 def test_new_rejects_an_unknown_database(tmp_path):
@@ -138,11 +137,11 @@ def test_github_requirements_keep_the_database_extra():
     from venom_console.commands.new import _githubRequirements
 
     sqlite = _githubRequirements("sqlite")
-    assert sqlite[-1] == "venom-framework @ git+https://github.com/Laozofficial/venom.git@0.x"
+    assert sqlite[-1] == "venom-framework @ git+https://github.com/Laozofficial/venom.git@1.x"
     mysql = _githubRequirements("mysql")
-    assert "venom-framework @ git+https://github.com/Laozofficial/venom.git@0.x" in mysql
-    assert "venom-orm[mysql] @ git+https://github.com/Laozofficial/venom-orm.git@0.x" in mysql
-    assert "venom-orm[sqlsrv] @ git+https://github.com/Laozofficial/venom-orm.git@0.x" in _githubRequirements("sqlsrv")
+    assert "venom-framework @ git+https://github.com/Laozofficial/venom.git@1.x" in mysql
+    assert "venom-orm[mysql] @ git+https://github.com/Laozofficial/venom-orm.git@1.x" in mysql
+    assert "venom-orm[sqlsrv] @ git+https://github.com/Laozofficial/venom-orm.git@1.x" in _githubRequirements("sqlsrv")
 
 
 def test_new_documents_the_paths_table_with_every_folder_left_at_its_default(tmp_path):
