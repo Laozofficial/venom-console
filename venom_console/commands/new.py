@@ -435,7 +435,7 @@ def _writeSkeleton(target: Path, name: str, database: str = "sqlite") -> None:
             "storage/framework/views/*\nstorage/logs/*\n!**/.gitkeep\n"
             "node_modules/\npublic/build/\npublic/hot\n"
         ),
-        ".env.example": envFile,
+        ".env.example": re.sub(r"(?m)^APP_KEY=.*$", "APP_KEY=", envFile),  # it is committed, so it holds no key
         ".env": envFile,
         "pyproject.toml": (
             "[project]\n"
